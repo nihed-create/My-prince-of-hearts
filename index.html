@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday to the Prince of My Heart</title>
+
+<style>
+  body {
+    background: radial-gradient(circle at top, #3e2723, #1b0000);
+    color: #fff5e6;
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-top: 40px;
+    color: #ffd6a5;
+    text-shadow: 0 0 10px #ffb74d;
+  }
+
+  .instruction {
+    font-size: 1.5em;
+    color: #ffeb3b;
+    text-shadow: 0 0 8px #ff9800;
+    margin-top: 10px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .cake-container {
+    position: relative;
+    width: 350px;
+    height: 180px;
+    margin: 60px auto;
+  }
+
+  /* Anime-style cake body */
+  .cake-body {
+    position: relative;
+    width: 250px;
+    height: 120px;
+    margin: 0 auto;
+    background: linear-gradient(to bottom, #6d3f2c 0%, #4b2c1a 100%);
+    border-radius: 50% / 10%;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3), 0 5px 10px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  /* Frosting */
+  .frosting {
+    position: absolute;
+    width: 260px;
+    height: 30px;
+    top: -10px;
+    left: -5px;
+    background: linear-gradient(to bottom, #8b5e3c 0%, #6a3d23 100%);
+    border-radius: 50% / 50%;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
+  }
+
+  /* Chocolate drips */
+  .drip {
+    position: absolute;
+    width: 12px;
+    height: 40px;
+    background: linear-gradient(to bottom, #4b2c1a 0%, #3a1e0f 100%);
+    border-radius: 50%;
+    top: -20px;
+    animation: dripAnim 3s infinite;
+  }
+
+  @keyframes dripAnim {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(15px) scaleX(1.2); }
+  }
+
+  /* Number candles */
+  .number-candle {
+    position: absolute;
+    font-size: 3em;
+    font-weight: bold;
+    color: #ffd600;
+    cursor: pointer;
+  }
+
+  .flame {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(ellipse at center, #fff176 0%, #ff5722 80%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.3s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    25% { transform: translateX(-48%) scale(1.1); opacity: 0.85; }
+    50% { transform: translateX(-52%) scale(0.9); opacity: 0.9; }
+    75% { transform: translateX(-50%) scale(1.05); opacity: 0.8; }
+  }
+
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff8a80;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  #finalMessage {
+    display: none;
+    font-size: 1.8em;
+    color: #ffcdd2;
+    text-shadow: 0 0 15px #ff4081;
+    margin-top: 30px;
+  }
+
+  audio { display: none; }
+</style>
+</head>
+
+<body>
+  <h1>Happy Birthday to the Prince of My Heart</h1>
+  <div class="instruction">Blow the candles (literally blow, baby!) 💨</div>
+
+  <div class="cake-container">
+    <div class="cake-body">
+      <div class="frosting"></div>
+      <!-- Chocolate drips -->
+      <div class="drip" style="left: 30px;"></div>
+      <div class="drip" style="left: 70px;"></div>
+      <div class="drip" style="left: 120px;"></div>
+      <div class="drip" style="left: 180px;"></div>
+      <div class="drip" style="left: 210px;"></div>
+    </div>
+
+    <!-- Number candles -->
+    <div class="number-candle" style="left: 120px; top: -50px;">
+      2
+      <div class="flame"></div>
+    </div>
+
+    <div class="number-candle" style="left: 200px; top: -50px;">
+      7
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <div id="finalMessage">You are my light, even when the candles go out ❤️</div>
+  <div class="hearts"></div>
+
+  <audio id="song" autoplay loop>
+    <source src="nefsy_ahebak.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+<script>
+  const numberCandles = document.querySelectorAll('.number-candle');
+
+  // Click-to-extinguish
+  numberCandles.forEach(candle => {
+    candle.addEventListener('click', () => {
+      const flame = candle.querySelector('.flame');
+      if(flame) flame.remove();
+      checkAllOff();
+    });
+  });
+
+  // Floating hearts animation
+  const hearts = document.querySelector('.hearts');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 600);
+
+  // Microphone detection to blow candles
+  async function enableMic() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaStreamSource(stream);
+      const analyser = audioContext.createAnalyser();
+      source.connect(analyser);
+      const dataArray = new Uint8Array(analyser.fftSize);
+
+      function detectBlow() {
+        analyser.getByteTimeDomainData(dataArray);
+        const volume = dataArray.reduce((a, b) => a + Math.abs(b - 128), 0) / dataArray.length;
+        if (volume > 15) blowCandles();
+        requestAnimationFrame(detectBlow);
+      }
+      detectBlow();
+    } catch (err) {
+      console.log('Microphone not available.');
+    }
+  }
+
+  enableMic();
+
+  function blowCandles() {
+    const flames = document.querySelectorAll('.flame');
+    if (flames.length > 0) {
+      flames[0].remove();
+      checkAllOff();
+    }
+  }
+
+  function checkAllOff() {
+    if (document.querySelectorAll('.flame').length === 0) {
+      document.getElementById('finalMessage').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
